@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONU - Refugiados e Direitos Humanos | Proteção e Igualdade para Todos</title>
+    <meta name="description" content="Organização das Nações Unidas - Trabalhando pela proteção de refugiados e promoção dos direitos humanos em todo o mundo">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'un-blue': '#4B92DB',
+                        'un-dark-blue': '#1B365D',
+                        'un-light-blue': '#E8F2FA',
+                        'accent': '#D32F2F'
+                    },
+                    fontFamily: {
+                        'sans': ['Roboto', 'sans-serif'],
+                        'serif': ['Merriweather', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #1B365D 0%, #4B92DB 100%);
+        }
+        .stat-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .emergency-alert {
+            animation: pulse 2s infinite;
+            background: linear-gradient(90deg, #D32F2F, #F44336);
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+    <!-- Emergency Alert -->
+    <div class="emergency-alert text-white py-3 px-4">
+        <div class="container mx-auto text-center">
+            <div class="flex items-center justify-center">
+                <i class="fas fa-exclamation-triangle mr-3"></i>
+                <span class="font-bold">ALERTA: Situação Crítica em Metrópole Fictícia - Aumento Alarmante de Crimes de Ódio</span>
+                <i class="fas fa-exclamation-triangle ml-3"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <!-- Top Bar -->
+            <div class="flex flex-col md:flex-row justify-between items-center py-4">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="bg-un-blue text-white p-3 rounded-lg mr-4">
+                        <i class="fas fa-globe-americas text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-un-dark-blue font-serif">ONU</h1>
+                        <p class="text-sm text-gray-600">Organização das Nações Unidas</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2 text-sm text-gray-600">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="current-date"></span>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="bg-un-blue text-white px-4 py-2 rounded font-semibold hover:bg-blue-600 transition-colors">
+                            <i class="fas fa-donate mr-2"></i>Doar
+                        </button>
+                        <button class="border border-un-blue text-un-blue px-4 py-2 rounded font-semibold hover:bg-un-light-blue transition-colors">
+                            <i class="fas fa-user mr-2"></i>Área do Voluntário
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="py-3 border-t">
+                <ul class="flex flex-wrap justify-center space-x-6 text-sm font-semibold">
+                    <li><a href="#" class="text-un-blue border-b-2 border-un-blue pb-1">Início</a></li>
+                    <li><a href="#" class="text-gray-700 hover:text-un-blue transition-colors">Sobre a ONU</a></li>
+                    <li><a href="#" class="text-gray-700 hover:text-un-blue transition-colors">Refugiados</a></li>
+                    <li><a href="#" class="text-gray-700 hover:text-un-blue transition-colors">Direitos Humanos</a></li>
+                    <li><a href="#" class="text-gray-700 hover:text-un-blue transition-colors">Emergências</a></li>
+                    <li><a href="#" class="text-gray-700 hover:text-un-blue transition-colors">Notícias</a></li>
+                    <li><a href="#" class="text-gray-700 hover:text-un-blue transition-colors">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 font-serif">Proteção e Dignidade para Todos</h1>
+                <p class="text-xl mb-8">
+                    Trabalhamos incansavelmente para garantir os direitos fundamentais de refugiados e combater todas as formas de discriminação e violência
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="bg-white text-un-dark-blue px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-hands-helping mr-2"></i>Como Ajudar
+                    </button>
+                    <button class="border border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-un-dark-blue transition-colors">
+                        <i class="fas fa-file-alt mr-2"></i>Relatórios e Dados
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Situation Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-un-dark-blue mb-4 font-serif">Situação de Emergência: Metrópole Fictícia</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-lg text-gray-700 max-w-4xl mx-auto">
+                    Uma grande metrópole de um país tradicionalmente acolhedor enfrenta um aumento alarmante de crimes de ódio, 
+                    exigindo ação imediata da comunidade internacional.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Problem Description -->
+                <div class="bg-un-light-blue p-8 rounded-lg">
+                    <h3 class="text-2xl font-bold text-un-dark-blue mb-4 font-serif">O Problema</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-accent text-white p-2 rounded-full mr-4 mt-1">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-un-dark-blue">Mulheres Refugiadas em Risco</h4>
+                                <p class="text-gray-700">
+                                    Mulheres refugiadas de uma determinada etnia são as vítimas mais frequentes de agressões xenófobas e misóginas em seus trajetos para o trabalho e escolas.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-accent text-white p-2 rounded-full mr-4 mt-1">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-un-dark-blue">Racismo Institucional</h4>
+                                <p class="text-gray-700">
+                                    Jovens de minorias raciais locais sofrem racismo policial e institucional, com aumento significativo de abordagens violentas e discriminatórias.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="bg-white border border-gray-200 p-8 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold text-un-dark-blue mb-6 font-serif">Dados Alarmantes</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-gray-800">Aumento de Crimes de Ódio</h4>
+                                <p class="text-sm text-gray-600">Últimos 6 meses</p>
+                            </div>
+                            <span class="bg-accent text-white px-3 py-1 rounded-full font-bold">+187%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-gray-800">Mulheres Refugiadas Atacadas</h4>
+                                <p class="text-sm text-gray-600">Relatos documentados</p>
+                            </div>
+                            <span class="bg-accent text-white px-3 py-1 rounded-full font-bold">64%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-gray-800">Jovens com Medo da Polícia</h4>
+                                <p class="text-sm text-gray-600">Pesquisa local</p>
+                            </div>
+                            <span class="bg-accent text-white px-3 py-1 rounded-full font-bold">78%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="bg-un-dark-blue text-white p-8 rounded-lg text-center">
+                <h3 class="text-2xl font-bold mb-4 font-serif">Não Podemos Ficar em Silêncio</h3>
+                <p class="text-lg mb-6 max-w-3xl mx-auto">
+                    Esta situação viola diretamente a Declaração Universal dos Direitos Humanos e a Convenção sobre o Estatuto dos Refugiados. 
+                    A ONU está mobilizando recursos e especialistas para enfrentar esta crise.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                        <i class="fas fa-bullhorn mr-2"></i>Denunciar Violações
+                    </button>
+                    <button class="border border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-un-dark-blue transition-colors">
+                        <i class="fas fa-hand-holding-heart mr-2"></i>Apoiar Vítimas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-un-dark-blue mb-4 font-serif">Nossa Resposta</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-lg text-gray-700 max-w-4xl mx-auto">
+                    A ONU está implementando medidas urgentes para proteger as comunidades vulneráveis e combater a discriminação sistêmica
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Solution 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md stat-card">
+                    <div class="bg-un-blue text-white p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-un-dark-blue mb-3 text-center font-serif">Proteção Imediata</h3>
+                    <ul class="text-gray-700 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-un-blue mr-2 mt-1"></i>
+                            <span>Rotas seguras para mulheres refugiadas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-un-blue mr-2 mt-1"></i>
+                            <span>Patrulhas comunitárias de proteção</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-un-blue mr-2 mt-1"></i>
+                            <span>Abrigos de emergência 24h</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solution 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md stat-card">
+                    <div class="bg-un-blue text-white p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-gavel text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-un-dark-blue mb-3 text-center font-serif">Ação Legal</h3>
+                    <ul class="text-gray-700 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-un-blue mr-2 mt-1"></i>
+                            <span>Monitoramento de casos de discriminação</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-un-blue mr-2 mt-1"></i>
+                            <span>Assessoria jurídica gratuita</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-un-blue mr-2 mt-1"></i>
+                            <span>Pressão por reformas institucionais</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solution 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md stat-card">
+                    <div class="bg-un-blue text-white p-4 rounded-full w-16 h-16 flex items-center justify-center mb-4 mx-auto">
+                        <i class="fas fa-heart text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-un-dark-blue mb-3 text-center font-serif">Apoio Psicossocial</h3>
+                    <ul class="text-gray-700 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-un-blue mr-2 mt-1"></i>
+                            <span>Atendimento psicológico especializado</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-un-blue mr-2 mt-1"></i>
+                            <span>Grupos de apoio para vítimas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-un-blue mr-2 mt-1"></i>
+                            <span>Programas de reintegração social</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-un-dark-blue mb-4 font-serif">Vozes da Comunidade</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-un-light-blue p-6 rounded-lg">
+                    <div class="flex items-start mb-4">
+                        <img 
+                            src="https://picsum.photos/80/80?random=9" 
+                            alt="Mulher refugiada" 
+                            class="w-16 h-16 rounded-full mr-4"
+                            loading="lazy"
+                        />
+                        <div>
+                            <h4 class="font-bold text-un-dark-blue">Amina (nome protegido)</h4>
+                            <p class="text-sm text-gray-600">Refugiada, 32 anos</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "Tenho medo de sair de casa sozinha. Duas vezes fui agredida verbalmente no caminho para o trabalho. 
+                        Precisamos de proteção real, não apenas palavras."
+                    </p>
+                    <div class="mt-4 flex items-center text-un-blue">
+                        <i class="fas fa-quote-left mr-2"></i>
+                        <span class="text-sm">Vítima de xenofobia</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-un-light-blue p-6 rounded-lg">
+                    <div class="flex items-start mb-4">
+                        <img 
+                            src="https://picsum.photos/80/80?random=10" 
+                            alt="Jovem da comunidade local" 
+                            class="w-16 h-16 rounded-full mr-4"
+                            loading="lazy"
+                        />
+                        <div>
+                            <h4 class="font-bold text-un-dark-blue">Carlos (nome protegido)</h4>
+                            <p class="text-sm text-gray-600">Estudante, 19 anos</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "Sou parado pela polícia pelo menos três vezes por semana sem motivo. 
+                        Eles sempre me tratam com desconfiança. Isso não é justiça, é discriminação."
+                    </p>
+                    <div class="mt-4 flex items-center text-un-blue">
+                        <i class="fas fa-quote-left mr-2"></i>
+                        <span class="text-sm">Vítima de racismo institucional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Take Action Section -->
+    <section class="py-16 bg-un-dark-blue text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6 font-serif">Como Você Pode Ajudar</h2>
+                <p class="text-lg mb-8">
+                    Sua ação pode fazer a diferença na vida de pessoas que enfrentam discriminação e violência
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white text-un-dark-blue p-6 rounded-lg text-center">
+                        <div class="bg-un-blue text-white p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4 mx-auto">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Doações</h3>
+                        <p class="text-sm mb-4">Apoie nossos programas de proteção e assistência</p>
+                        <button class="bg-un-blue text-white px-4 py-2 rounded text-sm font-semibold hover:bg-blue-600 transition-colors">
+                            Doar Agora
+                        </button>
+                    </div>
+
+                    <div class="bg-white text-un-dark-blue p-6 rounded-lg text-center">
+                        <div class="bg-un-blue text-white p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4 mx-auto">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Voluntariado</h3>
+                        <p class="text-sm mb-4">Ofereça seu tempo e habilidades para ajudar</p>
+                        <button class="bg-un-blue text-white px-4 py-2 rounded text-sm font-semibold hover:bg-blue-600 transition-colors">
+                            Ser Voluntário
+                        </button>
+                    </div>
+
+                    <div class="bg-white text-un-dark-blue p-6 rounded-lg text-center">
+                        <div class="bg-un-blue text-white p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4 mx-auto">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Conscientização</h3>
+                        <p class="text-sm mb-4">Compartilhe informações e mobilize sua comunidade</p>
+                        <button class="bg-un-blue text-white px-4 py-2 rounded text-sm font-semibold hover:bg-blue-600 transition-colors">
+                            Compartilhar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-un-light-blue text-un-dark-blue p-6 rounded-lg">
+                    <h3 class="font-bold text-xl mb-4 font-serif">Denuncie Violações</h3>
+                    <p class="mb-4">
+                        Se você testemunhar ou for vítima de crimes de ódio, discriminação ou violência, 
+                        denuncie imediatamente através dos nossos canais seguros e confidenciais.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-accent text-white px-4 py-2 rounded font-semibold hover:bg-red-700 transition-colors">
+                            <i class="fas fa-phone-alt mr-2"></i>Linha Direta: 0800-123-4567
+                        </button>
+                        <button class="border border-un-dark-blue text-un-dark-blue px-4 py-2 rounded font-semibold hover:bg-un-dark-blue hover:text-white transition-colors">
+                            <i class="fas fa-envelope mr-2"></i>Denunciar Online
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold font-serif mb-4">ONU Refugiados</h4>
+                    <p class="text-gray-300 text-sm">
+                        Trabalhamos para proteger os direitos de refugiados, deslocados internos e apátridas em todo o mundo.
+                    </p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">Nossos Programas</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Proteção a Refugiados</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Combate à Discriminação</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Assistência Humanitária</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Educação em Direitos Humanos</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Apoio Psicossocial</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">Recursos</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Relatórios e Pesquisas</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Material Educativo</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Formulários de Denúncia</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Voluntariado</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">Contato de Emergência</h5>
+                    <div class="space-y-3 text-sm text-gray-300">
+                        <div class="flex items-start">
+                            <i class="fas fa-phone-alt mr-3 mt-1 text-un-blue"></i>
+                            <div>
+                                <p class="font-semibold">Linha Direta 24h</p>
+                                <p>0800-123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope mr-3 mt-1 text-un-blue"></i>
+                            <div>
+                                <p class="font-semibold">E-mail</p>
+                                <p>emergencia@onu.org</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 mt-1 text-un-blue"></i>
+                            <div>
+                                <p class="font-semibold">Escritório Central</p>
+                                <p>Nova York, EUA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2025 Organização das Nações Unidas. Todos os direitos reservados.</p>
+                <p class="mt-2">Declaração Universal dos Direitos Humanos - Artigo 1: "Todos os seres humanos nascem livres e iguais em dignidade e direitos."</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Atualizar data atual
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = now.toLocaleDateString('pt-BR', options);
+        
+        // Adicionar interatividade
+        document.addEventListener('DOMContentLoaded', function() {
+            // Botões de ação
+            const actionButtons = document.querySelectorAll('button');
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.textContent.includes('Doar') || this.textContent.includes('Voluntário')) {
+                        alert('Em um site real, você seria redirecionado para a página de doações/voluntariado.');
+                    } else if (this.textContent.includes('Denunciar')) {
+                        alert('Em um site real, você seria redirecionado para o formulário de denúncia.');
+                    } else if (this.textContent.includes('Compartilhar')) {
+                        alert('Em um site real, opções de compartilhamento seriam exibidas.');
+                    }
+                });
+            });
+            
+            // Efeito de scroll suave para links internos
+            const internalLinks = document.querySelectorAll('a[href^="#"]');
+            internalLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
